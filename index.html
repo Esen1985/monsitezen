@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title> Espace Pédagogique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/CSS/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <p>Accompagner le Pacte d'Excellence avec sérénité</p>
+    </header>
+
+    <nav>
+        <ul class="nav-container">
+            <li class="nav-item auth">
+                <a href="#">Connexion</a>
+                <div class="bridge"></div>
+                <div class="dropdown-menu">
+                    <input type="email" id="log-email" placeholder="Email">
+                    <input type="password" placeholder="Mot de passe">
+                    <a onclick="window.location.href='mailto:'+document.getElementById('log-email').value+'?subject=Réinitialisation de mot de passe&body=Lien : http://127.0.0.1'" class="small-link">Mot de passe oublié ?</a>
+                    <button class="btn-action">Se connecter</button>
+                </div>
+            </li>
+
+            <li class="nav-item signup">
+                <a href="#">Inscription</a>
+                <div class="bridge"></div>
+                <div class="dropdown-menu">
+                    <input type="email" id="reg-email" placeholder="Votre E-mail">
+                    <input type="password" placeholder="Mot de passe">
+                    
+                    <select id="reg-reseau" style="width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 12px; margin-bottom: 5px; color: #333; outline: none;">
+                        <option value="" disabled selected>Choisir mon réseau / secteur</option>
+                        <option value="Libre">Libre (SeGEC)</option>
+                        <option value="Officiel">Officiel (WBE)</option>
+                        <option value="Communal">Communal / Provincial</option>
+                        <option value="Creche">Crèche / Accueil (ONE)</option>
+                    </select>
+
+                    <div style="color: white; font-size: 0.70rem; margin-bottom: 5px; display: flex; align-items: center; gap: 5px;">
+                        <input type="checkbox" id="reg-check" style="width: 15px; margin: 0;">
+                        <label for="reg-check" style="cursor: pointer;">Confirmer mon intérêt travail</label>
+                    </div>
+
+                    <a onclick="let email = document.getElementById('reg-email').value; let reseau = document.getElementById('reg-reseau').value; let check = document.getElementById('reg-check').checked; if(email && reseau && check){ window.location.href='mailto:'+email+'?subject=Activation compte&body=Cliquez sur le lien ci-dessous pour activer votre compte (Réseau choisi: '+reseau+') : http://127.0.0.1'; } else { alert('Veuillez remplir votre email, choisir un réseau et cocher la case.'); }" class="small-link" style="font-weight: bold; cursor: pointer;">Envoyer l'activation par email</a>
+                    <button class="btn-action">S'inscrire</button>
+                </div>
+            </li>
+
+            <li class="nav-item abonnement">
+                <a href="#">Abonnement</a>
+                <div class="bridge"></div>
+                <div class="dropdown-menu">
+                    <div class="offer-row pass-1m">
+                        <span class="offer-title">Pass 1 mois - 40€</span>
+                        <p class="offer-desc">1 mois de travail clé en main, conforme aux nouveaux programmes.</p>
+                        <p class="offer-note">Pacte d'Excellence et conforme au nouveau programme des compétences de la FWB</p>
+                        <span class="offer-slogan">La perfection pour vos élèves, la liberté pour vous.</span>
+                        <a href="https://ton-lien-stripe-ou-paypal-1m" target="_blank" class="payment-link">1 JETON</a>
+                    </div>
+                    <div class="offer-row pass-3m">
+                        <span class="offer-title">Pass 3 mois - 70€</span>
+                        <p class="offer-desc">3 mois de travail clé en main, libérez votre temps personnel dès maintenant.</p>
+                        <p class="offer-note">Pacte d'Excellence et conforme au nouveau programme des compétences de la FWB</p>
+                        <span class="offer-slogan">Excellence au travail, sérénité en famille.</span>
+                        <a href="https://ton-lien-stripe-ou-paypal-3m" target="_blank" class="payment-link">3 JETONS</a>
+                    </div>
+                    <div class="offer-row pass-6m">
+                        <span class="offer-title">Pass 6 mois - 90€</span>
+                        <p class="offer-desc">Planification semestrielle optimisée, retrouvez un vrai équilibre vie pro-vie perso.</p>
+                        <p class="offer-note">Pacte d'Excellence et conforme au nouveau programme des compétences de la FWB</p>
+                        <span class="offer-slogan">Travail parfait, temps retrouvé.</span>
+                        <a href="https://ton-lien-stripe-ou-paypal-6m" target="_blank" class="payment-link">6 JETONS</a>
+                    </div>
+                    <div class="offer-row pass-1y">
+                        <span class="offer-title">Pass 1 an - 149€</span>
+                        <p class="offer-desc">L'année scolaire complète (10 mois) clé en main pour une sérénité absolue.</p>
+                        <p class="offer-note">Pacte d'Excellence et conforme au nouveau programme des compétences de la FWB</p>
+                        <span class="offer-slogan">Le meilleur pour eux, tout pour vous.</span>
+                        <a href="https://ton-lien-stripe-ou-paypal-1y" target="_blank" class="payment-link">10 JETONS</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item creche">
+                <a href="#">Crèche</a>
+                <div class="bridge"></div>
+                <div class="dropdown-menu" style="width: 300px;">
+                    <div class="has-disciplines">
+                        <a href="#" class="sub-link bg-12-18" onclick="clicTranche(event)">12 à 18 mois</a>
+                        <div class="bridge" style="width: 40px; left: 100%; top: 0; height: 100%;"></div>
+                        <ul class="disciplines-column" id="liste-12-18">
+                            <li class="disc-item" onclick="toggleMois(event)" style="background-color: #d1d8e0;">Semainiers &#9656;
+                                <ul class="mois-column" id="liste-mois">
+                                    <li class="mois-item" style="background-color: #ff9f43;">Janvier</li>
+                                    <li class="mois-item" style="background-color: #f1c40f;">Février</li>
+                                    <li class="mois-item" style="background-color: #ff9ff3;">Mars</li>
+                                    <li class="mois-item" style="background-color: #f368e0;">Avril</li>
+                                    <li class="mois-item" style="background-color: #fd79a8;">Mai</li>
+                                    <li class="mois-item" style="background-color: #fdcb6e;">Juin</li>
+                                    <li class="mois-item" style="background-color: #00cec9;">Juillet</li>
+                                    <li class="mois-item" style="background-color: #74b9ff;">Août</li>
+                                    <li class="mois-item" style="background-color: #a29bfe;">Septembre</li>
+                                    <li class="mois-item" style="background-color: #ff7675;">Octobre</li>
+                                    <li class="mois-item" style="background-color: #00b894;">Novembre</li>
+                                    <li class="mois-item" style="background-color: #55efc4;">Décembre</li>
+                                </ul>
+                            </li>
+                            <li class="disc-item" style="background-color: #fab1a0;">Motricité Globale</li>
+                            <li class="disc-item" style="background-color: #ffeaa7;">Motricité Fine</li>
+                            <li class="disc-item" style="background-color: #55efc4;">Langage & Communication</li>
+                            <li class="disc-item" style="background-color: #81ecec;">Logico-Mathématiques</li>
+                            <li class="disc-item" style="background-color: #74b9ff;">Activités Vie Quotidienne</li>
+                            <li class="disc-item" style="background-color: #a29bfe;">Socialisation</li>
+                            <li class="disc-item" style="background-color: #ff7675;">Sensorialité</li>
+                            <li class="disc-item" style="background-color: #ffeaa7;">Activités Créatives</li>
+                            <li class="disc-item" style="background-color: #fd79a8;">Jeux Symboliques</li>
+                            <li class="disc-item" style="background-color: #636e72; color:white;">Émotions</li>
+                            <li class="disc-item" style="background-color: #ffeaa7;">Atelier Philo-Magique</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="has-disciplines">
+                        <a href="#" class="sub-link bg-18-24" onclick="clicTranche1824(event)">18 à 24 mois</a>
+                        <div class="bridge" style="width: 40px; left: 100%; top: 0; height: 100%;"></div>
+                        <ul class="disciplines-column" id="liste-18-24">
+                            <li class="disc-item" onclick="toggleMois1824(event)" style="background-color: #d1d8e0;">Semainiers &#9656;
+                                <ul class="mois-column" id="liste-mois-18-24">
+                                    <li class="mois-item" style="background-color: #ff9f43;">Janvier</li>
+                                    <li class="mois-item" style="background-color: #f1c40f;">Février</li>
+                                    <li class="mois-item" style="background-color: #ff9ff3;">Mars</li>
+                                    <li class="mois-item" style="background-color: #f368e0;">Avril</li>
+                                    <li class="mois-item" style="background-color: #fd79a8;">Mai</li>
+                                    <li class="mois-item" style="background-color: #fdcb6e;">Juin</li>
+                                    <li class="mois-item" style="background-color: #00cec9;">Juillet</li>
+                                    <li class="mois-item" style="background-color: #74b9ff;">Août</li>
+                                    <li class="mois-item" style="background-color: #a29bfe;">Septembre</li>
+                                    <li class="mois-item" style="background-color: #ff7675;">Octobre</li>
+                                    <li class="mois-item" style="background-color: #00b894;">Novembre</li>
+                                    <li class="mois-item" style="background-color: #55efc4;">Décembre</li>
+                                </ul>
+                            </li>
+                            <li class="disc-item" style="background-color: #fab1a0;">Motricité Globale</li>
+                            <li class="disc-item" style="background-color: #ffeaa7;">Motricité Fine</li>
+                            <li class="disc-item" style="background-color: #55efc4;">Langage & Communication</li>
+                            <li class="disc-item" style="background-color: #81ecec;">Logico-Mathématiques</li>
+                            <li class="disc-item" style="background-color: #74b9ff;">Vie Quotidienne & Autonomie</li>
+                            <li class="disc-item" style="background-color: #a29bfe;">Socialisation & Émotions</li>
+                            <li class="disc-item" style="background-color: #ff7675;">Jeux Symboliques</li>
+                            <li class="disc-item" style="background-color: #ffeaa7;">Expression Créative</li>
+                            <li class="disc-item" style="background-color: #fd79a8;">Éveil Musical</li>
+                            <li class="disc-item" style="background-color: #636e72; color:white;">Découverte Sensorielle</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#" class="sub-link bg-24-36">24 à 36 mois</a>
+                </div>
+            </li>
+
+            <li class="nav-item maternelle">
+                <a href="#">Maternelle</a>
+                <div class="bridge"></div>
+                <div class="dropdown-menu" style="width: 280px;">
+                    <a href="#" class="sub-link" style="background-color: var(--teal);">Accueil (M0)</a>
+                    <a href="#" class="sub-link" style="background-color: #00b894;">M1 - M2 - M3</a>
+                </div>
+            </li>
+
+            <li class="nav-item primaire"><a href="#">Primaire</a></li>
+            <li class="nav-item primaire-specialise"><a href="#">Primaire Spécialisé</a></li>
+            <li class="nav-item secondaire"><a href="#">Secondaire</a></li>
+        </ul>
+    </nav>
+    <script src="assets/JS/app.js"></script>
+</body>
+</html>
